@@ -1,0 +1,82 @@
+{
+  "manifest_version": 2,
+  "name": "EasyRead",
+  "version": "1.0.0",
+  "description": "Read selected webpage text aloud through a configurable local OpenAI-compatible TTS server.",
+  "icons": {
+    "48": "icons/easyread-48.svg",
+    "96": "icons/easyread-96.svg"
+  },
+  "permissions": [
+    "activeTab",
+    "menus",
+    "storage",
+    "tabs",
+    "http://localhost/*",
+    "https://localhost/*",
+    "http://127.0.0.1/*",
+    "https://127.0.0.1/*"
+  ],
+  "optional_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "src/shared/browser.js",
+      "src/shared/settings.js",
+      "src/shared/text.js",
+      "src/background/tts-client.js",
+      "src/background/background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/shared/browser.js",
+        "src/shared/text.js",
+        "src/content/player.js",
+        "src/content/content.js"
+      ],
+      "css": ["src/content/player.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "browser_action": {
+    "default_title": "EasyRead",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": "icons/easyread-48.svg"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "browser_style": false
+  },
+  "commands": {
+    "read-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Read selected text with EasyRead"
+    },
+    "toggle-play-pause": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Play or pause EasyRead audio"
+    },
+    "stop-reading": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Stop EasyRead audio"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "easyread@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

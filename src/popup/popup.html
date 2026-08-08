@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EasyRead</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1>EasyRead</h1>
+      <p>Select text on the page, then read it aloud with your local TTS server.</p>
+      <div class="actions" role="group" aria-label="EasyRead actions">
+        <button type="button" id="read-selection">Read selected text</button>
+        <button type="button" id="show-player">Show player</button>
+        <button type="button" id="toggle-play-pause">Play / pause</button>
+        <button type="button" id="stop">Stop</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <p><a id="options-link" href="#">Options</a></p>
+    </main>
+    <script src="../shared/browser.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

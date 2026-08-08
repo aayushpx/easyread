@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EasyRead Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>EasyRead Options</h1>
+        <p>Configure the local OpenAI-compatible text-to-speech service EasyRead uses for selected text.</p>
+      </header>
+
+      <form id="settings-form" novalidate>
+        <div class="field">
+          <label for="apiBaseUrl">API base URL</label>
+          <input id="apiBaseUrl" name="apiBaseUrl" type="url" inputmode="url" required placeholder="http://localhost:8880/v1">
+          <p class="help">The base URL for your local TTS server. EasyRead sends requests to <code>/audio/speech</code>.</p>
+        </div>
+
+        <div class="field">
+          <label for="model">TTS model</label>
+          <input id="model" name="model" type="text" required autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="voice">Voice</label>
+          <input id="voice" name="voice" type="text" required autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="speed">Speech speed</label>
+          <input id="speed" name="speed" type="number" required min="0.25" max="4" step="0.05">
+          <p class="help">OpenAI-compatible services usually accept values from 0.25 to 4.0.</p>
+        </div>
+
+        <div class="field">
+          <label for="responseFormat">Audio response format</label>
+          <select id="responseFormat" name="responseFormat">
+            <option value="mp3">MP3</option>
+            <option value="wav">WAV</option>
+            <option value="opus">Opus</option>
+            <option value="aac">AAC</option>
+            <option value="flac">FLAC</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Save settings</button>
+          <button type="button" id="test-button">Test Connection</button>
+          <button type="button" id="restore-button">Restore defaults</button>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+    </main>
+
+    <script src="../shared/browser.js"></script>
+    <script src="../shared/settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
